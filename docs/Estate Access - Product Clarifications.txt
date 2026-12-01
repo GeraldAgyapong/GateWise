@@ -1,0 +1,671 @@
+Excellent. Your decisions give us a much clearer product direction. I would now treat this as a proper software product with defined requirements, workflows, database architecture and a roadmap.
+
+My recommendation is to build a **web-based Estate Access Management System (EAMS)**, initially for your estate of approximately 700 houses, but architected so that other estates can eventually use it.
+
+The important thing is that we shouldn't overengineer the first version. We should build something the security guards can operate confidently, even during a busy period when several vehicles are arriving at the gate.
+
+# **1. Product definition**
+
+# **Estate Access**
+ESTATE ACCESS MANAGEMENT SYSTEM
+
+**A centralized platform for identifying resident vehicles, managing visitors and controlling vehicle access at residential estates.**
+
+[Levant Security | PSIRA-Accredited Security Company in Durban & South Africa](https://images.openai.com/static-rsc-4/OV2scfVZHcqiXhVoHYCf7bw8TDZaynynjBq8TBKaC-UUQjbMhQAdwaSnwPVswjfycr5DZn0FmFOvYIeyuPXy2AOkCSGaCFw0jl-lSjbpb4A-XcoDfWM86hobw2FtbrgtdYL6hWb65J-gyMAx9wZjcOkOrlVY391Of8Xh9A1NKVU?purpose=inline)
+
+[lvnt.co.za](https://lvnt.co.za/?utm_source=chatgpt.com)
+
+The system connects three parties:
+
+**Security**
+
+Identify and authorize
+
+**Residents**
+
+Confirm visitors
+
+**Admin**
+
+Manage the estate
+
+### **Product objectives**
+
+1. Identify registered resident vehicles quickly.
+2. Prevent unauthorized visitor entry.
+3. Make visitor authorization straightforward through telephone calls.
+4. Maintain an accurate record of vehicles entering and leaving.
+5. Give estate management visibility into gate operations.
+6. Establish a foundation for automated number plate recognition.
+
+# **2. User roles and permissions**
+I recommend three primary roles.
+
+Capability
+
+Administrator
+
+Security guard
+
+Resident
+
+Manage houses
+
+✓
+
+—
+
+—
+
+Register residents
+
+✓
+
+—
+
+—
+
+Register vehicles
+
+✓
+
+—
+
+—
+
+Search registration plates
+
+✓
+
+✓
+
+Limited
+
+Record visitor requests
+
+✓
+
+✓
+
+—
+
+Approve visitor by phone
+
+—
+
+Record decision
+
+Give approval verbally
+
+View estate-wide logs
+
+✓
+
+Limited
+
+—
+
+View personal visitor history
+
+—
+
+—
+
+✓
+
+Manage guard accounts
+
+✓
+
+—
+
+—
+
+**An important distinction:** Residents give authorization over the phone. The security guard records the decision in the application. We should not initially require residents to download an app or create accounts just to authorize visitors.
+
+Residents who do have accounts can use the resident portal for their vehicles and visitor history, subject to administrator verification.
+
+# **3. Core application workflows**
+These workflows are the heart of the product.
+
+## **A. Resident vehicle entry**
+[GuardAdda | Smart Security & Manpower Solutions — Jaipur, Rajasthan](https://images.openai.com/static-rsc-4/VkNDGXl4z_sA3J6KKiZI1Lj7Wg-g0P_6uP1CVp2og8LXuBDrgTyGy3plZiG5PkLyAvhveDTlOorCVfGAEK1SDWQOVUqUFIiREnNIsYDWHcgUUF6l7jMbyAirat9eeoSU6r4Hg9wf3fT8ACDybapUFVyobiyqIi03MzZ8KxdC6B8?purpose=inline)
+
+[guardadda.com](https://guardadda.com/?utm_source=chatgpt.com)
+
+1. A vehicle arrives at the gate.
+2. Guard enters the registration number.
+3. System searches the vehicle database.
+4. If the vehicle is registered and active, the system displays:
+
+- Vehicle make and model.
+- Registration number.
+- Resident's name.
+- House number.
+- Vehicle status.
+5. Guard visually confirms the vehicle and proceeds with entry.
+6. System records the entry event.
+
+Expected result
+ Resident vehicle identified without needing a phone call.
+
+## **B. Visitor entry**
+[Virtual Gate Guard - Envera Systems](https://images.openai.com/static-rsc-4/5IwluQm6dAygSAXczbra0IvYFyKoVBUMThlgy9iEZl9_t3GTcLuky4Dt2CVyChT23tL8-McSrkG1vrq6jnuNrYulV5nJGpR1YgAaOIU_6nVtqSSO2yuyciL-cOikvoWxaTAqhSM_PAaOZKhTGEi8XW2xyzr1gy2By4tHt3EKB68?purpose=inline)
+
+[enverasystems.com](https://enverasystems.com/solutions/virtual-gate-guard/?utm_source=chatgpt.com)
+
+This is where the telephone approval process becomes important.
+
+1. Guard enters the visitor's vehicle registration number.
+2. System cannot find an active resident vehicle.
+3. Guard selects **Register visitor**.
+4. Guard enters the destination house number.
+5. System displays the household's contact information.
+6. Guard calls the resident.
+7. Resident either approves or rejects the visitor.
+8. Guard records the outcome.
+The system should support these outcomes:
+
+**Approved**
+
+The guard records approval and the visitor can enter.
+**Rejected**
+
+Entry is denied and the rejection is recorded.
+**No answer**
+
+Guard records that the resident could not be reached. No entry is permitted.
+**Pending**
+
+Authorization has not yet been obtained. The vehicle remains outside.
+I would also include a reason field for unusual cases, such as a resident giving verbal approval but asking security to verify the visitor's identity.
+
+**Critical rule:** A guard must never be able to turn a rejected or unanswered request into an approval without a recorded, authorized override. Every override should capture the guard, reason, time and relevant authorization.
+
+## **C. Visitor exit**
+When a visitor leaves:
+
+1. Guard searches the active visitor entry.
+2. Confirms the registration plate.
+3. Records the exit time.
+4. Visitor session is closed.
+This allows the administrator to see which visitors are currently inside the estate.
+
+# **4. Functional requirements**
+Let's translate the workflows into actual software requirements.
+
+I would divide the product into six modules.
+
+### **Module 1: Estate and household management**
+The administrator should be able to:
+
+- Create the estate profile.
+- Register all approximately 700 houses.
+- Assign a unique house number to each property.
+- Register homeowners and tenants.
+- Associate multiple residents with one house.
+- Store resident telephone numbers.
+- Mark a household as active or inactive.
+- Maintain primary and secondary contacts.
+Example:
+
+**House 245**
+
+Active
+
+HOUSEHOLD PROFILE
+
+**Primary contact:** John Mensah
+
+**Telephone:** 024 XXX XXXX
+
+**Residents:**
+
+- John Mensah — Homeowner
+- Mary Mensah — Household member
+- David Mensah — Tenant
+
+**Registered vehicles: 2**
+
+- GR 1234-24 — Toyota Corolla
+- GR 5678-23 — Hyundai Tucson
+
+### **Module 2: Vehicle management**
+Each vehicle should have:
+
+Field
+
+Description
+
+Registration number
+
+Unique plate number
+
+Make
+
+Toyota, Honda, Hyundai, etc.
+
+Model
+
+Corolla, Civic, Tucson, etc.
+
+Colour
+
+Vehicle colour
+
+Owner
+
+Registered resident
+
+House
+
+Associated property
+
+Status
+
+Active, suspended, revoked
+
+A vehicle should not automatically become authorized merely because someone enters its plate number into the database.
+
+We should also allow administrators to suspend vehicles temporarily.
+
+### **Module 3: Gate operations**
+This is the guard's primary workspace.
+
+The guard should be able to:
+
+- Search a registration number.
+- See resident vehicle matches.
+- Start a visitor authorization process.
+- Search houses and resident contact details.
+- Record telephone approval or rejection.
+- Record vehicle entry and exit.
+- View currently active visitor sessions.
+- Search recent gate activity.
+
+### **Module 4: Visitor management**
+Visitors should be tracked independently from resident vehicles.
+
+A visitor record should contain:
+
+- Vehicle registration number, if applicable.
+- Visitor name, if collected.
+- Visitor telephone number, if collected.
+- Destination house.
+- Resident contacted.
+- Approval decision.
+- Guard who handled the request.
+- Entry timestamp.
+- Exit timestamp.
+We should support repeat visitors without automatically granting them access. Their previous visit can be displayed as useful context, but each visit needs fresh authorization unless a valid pre-authorization exists.
+
+### **Module 5: Resident portal**
+Although telephone authorization is the primary process, I would still build a simple resident portal.
+
+Residents can:
+
+- View their household information.
+- See their registered vehicles.
+- Request corrections to their records.
+- View visitor history for their house.
+- Update their contact information through a controlled process.
+They should not be able to independently authorize arbitrary vehicles by editing their vehicle records.
+
+### **Module 6: Reporting and audit**
+Estate administrators should see:
+
+- Total registered houses.
+- Total active residents.
+- Total registered vehicles.
+- Vehicles currently inside.
+- Visitor entries today.
+- Rejected visitor requests.
+- Residents who could not be reached.
+- Activity by individual guards.
+The audit trail is particularly important. We need to know who made every access decision.
+
+# **5. Technical architecture**
+Now let's discuss how I would actually engineer this.
+
+Recommended architecture
+**React + TypeScript + Supabase + PostgreSQL**
+
+I would use a Progressive Web App (PWA), which means guards can open the application on a desktop, tablet or smartphone without installing a traditional mobile application.
+
+## **System architecture**
+**Frontend — React + TypeScript**
+
+Guard dashboard · Resident portal · Admin dashboard
+
+**Supabase Authentication + Backend**
+
+Identity · Role authorization · API · Business rules · Audit controls
+
+**PostgreSQL Database**
+
+Houses · Residents · Vehicles · Visitors · Access logs
+
+**Future integrations**
+
+**ANPR camera**
+
+Automatic plate detection
+
+**Gate barrier**
+
+Automated opening
+
+### **Why these technologies?**
+Technology
+
+Responsibility
+
+React
+
+User interfaces
+
+TypeScript
+
+Type safety
+
+Tailwind CSS
+
+Styling
+
+Supabase Auth
+
+Authentication
+
+PostgreSQL
+
+Relational database
+
+Supabase RLS
+
+Data access permissions
+
+Supabase Realtime
+
+Live updates where needed
+
+Supabase Storage
+
+Optional vehicle images and attachments
+
+**A note about Clerk:** You could absolutely use Clerk. However, I would choose Supabase Auth for this particular project because authentication, PostgreSQL and Row Level Security can work together without introducing a separate identity provider and JWT integration layer.
+
+We can always reconsider Clerk if there is a strong reason to use it.
+
+# **6. Database design**
+I would use a relational database. This is a relatively small estate, but the data relationships need to be correct from the beginning.
+
+Here is the proposed schema.
+
+Table
+
+Important fields
+
+estates
+
+id, name, address
+
+houses
+
+id, estate_id, house_number, status
+
+profiles
+
+id, auth_user_id, full_name, phone
+
+household_members
+
+id, house_id, profile_id, relationship, role
+
+vehicles
+
+id, house_id, registration_number, make, model, colour, status
+
+guards
+
+id, profile_id, employment_status
+
+visitor_requests
+
+id, house_id, guard_id, visitor_name, phone, plate_number, status
+
+access_events
+
+id, vehicle_id, visitor_request_id, gate_id, event_type, timestamp
+
+gates
+
+id, estate_id, name, status
+
+audit_logs
+
+id, actor_id, action, entity_type, entity_id, created_at
+
+I would also include:
+
+- `visitor_authorizations` for pre-approved visits in a later phase.
+- `guard_shifts` for accountability and shift management.
+- `vehicle_recognition_events` for future camera integration.
+
+### **Database relationships**
+#chatgpt-mermaid-_r_il_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_il_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_il_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_il_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-_r_il_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-_r_il_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_il_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_il_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_il_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_il_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_il_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_il_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_il_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-_r_il_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_il_ p{margin:0;}#chatgpt-mermaid-_r_il_ .entityBox{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_il_ .relationshipLabelBox{fill:rgb(243, 243, 243);opacity:0.7;background-color:rgb(243, 243, 243);}#chatgpt-mermaid-_r_il_ .relationshipLabelBox rect{opacity:0.5;}#chatgpt-mermaid-_r_il_ .labelBkg{background-color:rgba(243, 243, 243, 0.5);}#chatgpt-mermaid-_r_il_ .edgeLabel{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-_r_il_ .edgeLabel .label rect{fill:rgb(252, 252, 252);}#chatgpt-mermaid-_r_il_ .edgeLabel .label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-_r_il_ .edgeLabel .label{fill:rgb(83, 154, 248);font-size:14px;}#chatgpt-mermaid-_r_il_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-_r_il_ .edge-pattern-dashed{stroke-dasharray:8,8;}#chatgpt-mermaid-_r_il_ .node rect,#chatgpt-mermaid-_r_il_ .node circle,#chatgpt-mermaid-_r_il_ .node ellipse,#chatgpt-mermaid-_r_il_ .node polygon{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-_r_il_ .relationshipLine{stroke:rgb(143, 143, 143);stroke-width:1px;fill:none;}#chatgpt-mermaid-_r_il_ .marker{fill:none!important;stroke:rgb(143, 143, 143)!important;stroke-width:1;}#chatgpt-mermaid-_r_il_ [data-look=neo].labelBkg{background-color:rgba(243, 243, 243, 0.5);}#chatgpt-mermaid-_r_il_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-_r_il_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_il_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_il_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_il_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_il_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_il_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_il_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_il_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_il_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-_r_il_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_il_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_il_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_il_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_il_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_il_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_il_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_il_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}ESTATESHOUSESGATESHOUSEHOLD_MEMBERSPROFILESVEHICLESGUARDSVISITOR_REQUESTSACCESS_EVENTSAUDIT_LOGScontainshashasbelongs_toregistersmay_behandlesreceivesgeneratesgeneratesrecordsperforms
+
+One design decision I particularly recommend: use an `estates` table from day one, even though we're initially serving only one estate.
+
+Every house, vehicle, guard and access record should belong to an estate. That gives us a straightforward path to supporting multiple estates in the future.
+
+# **7. Number plate recognition architecture**
+You selected both manual entry and automatic camera recognition. I agree with that direction.
+
+But I would build them as two different ways of submitting the same vehicle lookup request.
+
+## **Vehicle identification pipeline**
+**Manual input**
+
+Guard enters plate
+
+**Camera input**
+
+ANPR extracts plate
+
+**Plate normalization and validation**
+
+Standardize spacing, capitalization and format
+
+**Vehicle database lookup**
+
+Check registration and authorization status
+
+**Resident vehicle**
+
+Match
+
+**Unknown vehicle**
+
+Visitor flow
+
+For Ghanaian registration plates, we should be careful with normalization. Different plate formats exist, and camera recognition can make mistakes between similar characters such as O and 0, or B and 8.
+
+A camera match should therefore be treated as a suggested identification until verified. The camera must never independently authorize an unknown vehicle.
+
+# **8. Security and data protection**
+Because this application controls physical access to people's homes, security is a core requirement, not an optional feature.
+
+I would implement the following controls.
+
+### **Authentication and authorization**
+
+- Each guard gets an individual account.
+- No shared guard login.
+- Administrators can deactivate accounts immediately.
+- Residents can only access their own household information.
+- Guards cannot edit vehicle registrations.
+- Only authorized administrators can register or revoke vehicles.
+- Every access decision is associated with an authenticated user.
+
+### **Row Level Security**
+Supabase RLS policies should enforce access restrictions at database level, not just hide buttons in the frontend.
+
+For example:
+
+User
+
+Database access
+
+Administrator
+
+All records belonging to their estate
+
+Guard
+
+Gate operations and necessary resident/vehicle information
+
+Resident
+
+Their household and authorized personal information
+
+We should also protect resident phone numbers from unnecessary exposure. Guards should only see contact information needed for their gate duties.
+
+### **Operational reliability**
+I would establish these requirements:
+
+- The guard dashboard should load quickly.
+- Registration searches should return results within approximately two seconds under normal conditions.
+- Access decisions must not be lost when a page refreshes.
+- Duplicate entry and exit records should be prevented.
+- Database backups should be configured.
+- All timestamps should be stored consistently in UTC and displayed in Ghana local time.
+- An internet or electricity failure must trigger a manual security procedure.
+The estate should also establish appropriate privacy notices, access policies and data retention periods in line with Ghana's Data Protection Act, 2012 (Act 843).
+
+# **9. Development roadmap**
+I would build this in five phases.
+
+1. **Phase 1 — Foundation**
+
+Start here
+
+- Project setup.
+- Database architecture.
+- Authentication and role permissions.
+- Estate registration.
+- House management.
+- Resident management.
+- Vehicle registration.
+- Administrator dashboard.
+2. **Phase 2 — Gate operations**
+
+- Guard dashboard.
+- Manual registration number search.
+- Resident vehicle identification.
+- Visitor registration.
+- House lookup.
+- Telephone approval workflow.
+- Entry and exit logging.
+3. **Phase 3 — Resident portal**
+
+- Resident authentication.
+- Household profile.
+- Vehicle information.
+- Visitor history.
+- Profile correction requests.
+4. **Phase 4 — Intelligence and reporting**
+
+- Estate analytics.
+- Guard activity reports.
+- Visitor statistics.
+- Suspicious activity flags.
+- Better audit tools.
+5. **Phase 5 — Automation**
+
+- ANPR camera integration.
+- Camera-based plate recognition.
+- Recognition confidence and manual verification.
+- Optional barrier integration.
+- Multiple entrance support.
+
+# **10. What the actual application should look like**
+I would give the guard interface priority over everything else.
+
+Here is the kind of dashboard I envision:
+
+[LPR365 | Enhance Security Today — Get Started — Ideal Information](https://images.openai.com/static-rsc-4/fG3ez0wTmdwfG6-fvc2d7oZ2ibV6NUlitG2Em2FxWKtJSeadFRjPMrIQk8XXUkZI-nR7CZ06QhTNFO1m5UVpAk5aH9RfLl1DxdMTpqENylcxSnSK2E8h5FT2dRvrnfQr9JoA9RvXdMgX8wEsUOxeFJiOs7sUrt_2jJwlzhDnJoQ?purpose=inline)
+
+[ideal-sys.com](https://ideal-sys.com/lpr365?utm_source=chatgpt.com)
+
+The guard's first screen should contain:
+
+1. A large vehicle registration search field.
+2. A prominent visitor registration option.
+3. A list of recent vehicle entries.
+4. A list of visitors currently inside.
+5. A visible indicator of the internet connection.
+6. The guard's name and active shift.
+No unnecessary charts, complex menus or distracting features.
+
+The administrator dashboard can be more information-dense, while the resident portal should be mobile-first.
+
+# **11. Important product decisions still to make**
+There are a few things we should settle before finalizing the technical specification.
+
+**1. Do the houses already have official house numbers?**
+
+Yes, we will use existing house numbers
+
+No, we need to create our own numbering system
+
+**2. When a visitor arrives, who should security call?**
+
+The primary contact for that house
+
+Any registered adult resident of that house
+
+Primary contact first, then another household member if unavailable
+
+**3. How should the gate operate?**
+
+Guard manually controls the gate
+
+Automated barrier opens after authorization
+
+Manual initially, automated barrier later
+
+**4. How should visitor exits be recorded?**
+
+Guard manually records exit
+
+Camera detects departing vehicles
+
+Manual initially, camera later
+
+**5. Who will initially create the 700 household records?**
+
+Estate administrator enters them manually
+
+We import an existing Excel/CSV list
+
+Support both methods
+
+Submit final decisions
+
+## **My final recommendation**
+I would build this as a serious, maintainable product, but keep the first release deliberately focused.
+
+**The first release must do five things exceptionally well:**
+
+1. Identify registered resident vehicles.
+2. Identify which house an unregistered visitor wants to visit.
+3. Help security contact the correct resident.
+4. Record the resident's decision.
+5. Keep accurate records of every vehicle entering and leaving.
+Everything else builds on these capabilities.
+
+One more thing: I would not make the first release dependent on the residents adopting the application. The guards and estate administrator should be able to operate the system independently. This is important because the security problem must be solved even if some residents never create an account.
+
+Once the system is working reliably, we can introduce additional resident-facing functionality.
+
+**The next engineering deliverable should be a proper Software Requirements Specification (SRS), followed by the database schema, API contracts, security policies and implementation plan.** That gives us a blueprint before Copilot starts writing code, and helps prevent architectural shortcuts that become expensive later.
